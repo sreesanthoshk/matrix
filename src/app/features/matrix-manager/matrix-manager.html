@@ -1,0 +1,211 @@
+<div class="container">
+
+  <h1>Matrix Manager</h1>
+
+  <div class="controls">
+
+    <input
+      type="number"
+      min="1"
+      max="10"
+      [(ngModel)]="n"
+      placeholder="Matrix Size">
+
+    <button
+      class="generate-btn"
+      (click)="generateMatrix()">
+      Generate
+    </button>
+
+    <button
+      class="reset-btn"
+      (click)="reset()">
+      Reset Screen
+    </button>
+
+  </div>
+
+  <!-- EDIT MODE -->
+
+  @if(isEditMode && matrix.length){
+
+  <table>
+
+    @for(row of matrix; track $index){
+
+    <tr>
+
+      @for(cell of row; track $index){
+
+      <td>
+
+        <input
+          type="number"
+          [(ngModel)]="row[$index]">
+
+      </td>
+
+      }
+
+    </tr>
+
+    }
+
+  </table>
+
+  @if(isNewMatrix){
+
+  <button
+    class="save-btn"
+    (click)="saveMatrix()">
+
+    Save Matrix
+
+  </button>
+
+  }
+
+ @if(!isNewMatrix){
+
+  <button
+    class="update-btn"
+    (click)="updateMatrix()">
+
+    Update Matrix
+
+  </button>
+
+  }
+
+  }
+
+  <!-- VIEW MODE -->
+
+  @if(!isEditMode && savedMatrix.length){
+
+  <div class="current-matrix">
+
+    <h2>Current Matrix</h2>
+
+    <table class="view-table">
+
+      @for(row of savedMatrix; track $index){
+
+      <tr>
+
+        @for(cell of row; track $index){
+
+        <td>{{cell}}</td>
+
+        }
+
+      </tr>
+
+      }
+
+    </table>
+
+    <button
+      class="edit-btn"
+      (click)="editMatrix()">
+
+      Edit Matrix
+
+    </button>
+
+    <div class="stats">
+
+      <h3>Matrix Details</h3>
+
+      <p>
+        Matrix Size :
+        {{savedMatrix.length}} × {{savedMatrix.length}}
+      </p>
+
+      <p>
+        Matrix Sum :
+        {{getMatrixSum()}}
+      </p>
+
+      <p>
+        Last Saved :
+        {{lastSavedTime}}
+      </p>
+
+      <h3>Row Sums</h3>
+
+      @for(row of savedMatrix; track $index){
+
+      <p>
+        Row {{$index + 1}} :
+        {{getRowSum(row)}}
+      </p>
+
+      }
+
+      <h3>Column Sums</h3>
+
+      @for(col of savedMatrix[0]; track $index){
+
+      <p>
+        Column {{$index + 1}} :
+        {{getColumnSum($index)}}
+      </p>
+
+      }
+
+    </div>
+
+  </div>
+
+  }
+
+  <!-- HISTORY -->
+
+  @if(savedMatrices.length > 0){
+
+  <div class="history-section">
+
+    <h2>Saved Matrix History</h2>
+
+    <div class="history-container">
+
+      @for(item of savedMatrices; track item.id){
+
+      <div class="history-card">
+
+        <h4>
+          Matrix {{item.size}} × {{item.size}}
+        </h4>
+
+        <p>
+          {{item.savedAt}}
+        </p>
+
+        <div class="history-buttons">
+
+          <button
+            class="load-btn"
+            (click)="viewMatrix(item)">
+            View
+          </button>
+
+          <button
+            class="delete-btn"
+            (click)="deleteMatrix(item.id)">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+      }
+
+    </div>
+
+  </div>
+
+  }
+
+</div>
